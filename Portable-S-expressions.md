@@ -48,11 +48,25 @@ Using the empty list `()` for nil values is neat at first, but breaks down when 
 
     Valid characters
 
+    Symbols should probably be case sensitive. It's simpler and Unicode case rules are complex.
+
 ### String
+
+Syntax:
 
     "..."
     "abc\"def\""
 
+Multi-line strings should probably be supported. But if we do, then we should remove all whitespace from the end of each line when parsing. And convert all newlines to Unix newlines. Otherwise parsing results are unpredictable if text editors bungle the file.
+
+Escapes:
+
+* 
+
 ### Comment
 
     ; until end of line
+
+## Binary format
+
+There should probably be an equivalent binary serialization format supporting exactly the same data types as the text-based one. It should use varints (variable length integers) to encode all numbers (including string and list lengths) so there are no arbitrary limits.
