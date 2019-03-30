@@ -50,6 +50,12 @@ Many languages don't have binary literals but they are very useful -- arguably m
 
 ### Fraction / floating point number
 
+### Date and time
+
+I would **not** have a standard date and time notation in the format. The reason is simple: time is such a complicated topic that if we have a standard notation with a precise definition, people will simply stuff invalid data into it. Many programmers will simple take "a time value" from the programming language and put "a time value" into the format, without caring about specifics like UTC vs TAI, or even time zones, or precision (a day? a second (rounded up or down)? two seconds? what about leap seconds?). And time stuff is so subtle that even conscientious people will probably make mistakes. So if the reality will be "garbage in, garbage out" a lot of the time it's better not to pretend that we have anything more precise.
+
+People can use ISO 8601 strings, Julian dates, or seconds since Unix epoch to encode time.
+
 ### Symbol
 
     Valid characters
