@@ -50,7 +50,7 @@ Using the empty list `()` for nil values is neat at first, but breaks down when 
 
     Symbols should probably be case sensitive. It's simpler and Unicode case rules are complex.
 
-### String
+### Text string
 
 Syntax:
 
@@ -61,7 +61,18 @@ Multi-line strings should probably be supported. But if we do, then we should re
 
 Escapes:
 
-* 
+* `\n` ASCII line feed
+* `\t` ASCII tab
+* `\s` ASCII space -- maybe we should have this as well since in some situations it's good to have visible spaces?
+* `\u{H}` Unicode codepoint with the hex value H (mandate uppercase for the hex like the Unicode standard uses?)
+
+Several programming languages have Unicode escapes with a fixed number of hex digits like `\uHHHH` or `\Uhhhhhhhh`. I would like to avoid those because it's not obvious how many hex digits there should be.
+
+We should not have an escape for raw byte values (e.g. `\xHH`). Many languages treat a string as a series of codepoints instead of a series of bytes, so it's not straightforward to guarantee we can encode arbitrary bytes reliably. On the other hand, we can trust at this point in time that our target languages will accept Unicode, so for a target language where text strings are just byte strings, we can encode the `\u{H}` escapes using UTF-8 or whatever the encoding the language uses.
+
+### Byte string
+
+We should have a raw byte string type separate from the text string type.
 
 ### Comment
 
