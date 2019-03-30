@@ -1,5 +1,20 @@
 The goal of this page is to define a portable S-expression-based syntax by taking features that are in most Lisps and whose semantics are not thorny. Eventually libraries would be written to read and write it in every Lisp.
 
+While designing, we should compare and contrast with [EDN (Extensible Data Notation) from Clojure](https://github.com/edn-format/edn) continually.
+
+## Name
+
+Portable S-expressions is good but a bit of a mouthful.
+
+## File name extension
+
+## MIME type
+
+text/plain for now. Register a new MIME type with IANA?
+
+## Character set and encoding
+
+We should probably dictate that Unicode and UTF-8 be used for all portable S-exp files.
 
 ## Pairs (cons cells)
 
@@ -7,12 +22,18 @@ For simplicity, the syntax doesn't talk about individual pairs, it just talks ab
 
 ## Syntax
 
-### List
+### Lists, booleans, and nil values
 
     ()
     (a)
     (a b)
     (a b (c d))
+
+`#t` and `#f` for true and false as in Scheme?
+
+`nil` should probably not exist.
+
+Using the empty list `()` for nil values is neat at first, but breaks down when we add other data structures. If `()` is nil but an empty vector `[]` or an empty hash `{}` are not nil then that is confusing. If all of those are nil then there are too many different ways to write the same thing and it causes confusion.
 
 ### Integer
 
