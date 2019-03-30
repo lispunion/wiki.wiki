@@ -1,4 +1,4 @@
-The goal of this page is to define a portable subset of S-expressions. Eventually libraries would be written to read and write it in every Lisp.
+The goal of this page is to define a portable S-expression-based syntax by taking features that are in most Lisps and whose semantics are not thorny. Eventually libraries would be written to read and write it in every Lisp.
 
 
 ## Pairs (cons cells)
