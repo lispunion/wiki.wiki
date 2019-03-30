@@ -31,3 +31,7 @@ For simplicity, the syntax doesn't talk about individual pairs, it just talks ab
 
     "..."
     "abc\"def\""
+
+### Comment
+
+    ; until end of line
