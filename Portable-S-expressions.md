@@ -61,10 +61,14 @@ Multi-line strings should probably be supported. But if we do, then we should re
 
 Escapes:
 
+* `\\` ASCII backslash
+* `\"` ASCII double quote
 * `\n` ASCII line feed
 * `\t` ASCII tab
 * `\s` ASCII space -- maybe we should have this as well since in some situations it's good to have visible spaces?
 * `\u{H}` Unicode codepoint with the hex value H (mandate uppercase for the hex like the Unicode standard uses?)
+
+Other escapes should probably be a syntax error, to allow extensibility and catch errors.
 
 Several programming languages have Unicode escapes with a fixed number of hex digits like `\uHHHH` or `\Uhhhhhhhh`. I would like to avoid those because it's not obvious how many hex digits there should be.
 
