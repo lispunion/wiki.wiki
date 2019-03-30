@@ -42,6 +42,12 @@ Using the empty list `()` for nil values is neat at first, but breaks down when 
     #o123  #o-123
     #x123  #x-123
 
+Should leading zeros be permitted in base-10 integers? In C a leading zero infamously means octal (as `#o` does here) which confuses everyone except Unix diehards.
+
+Leading zeros are not a problem in the variants with the base prefixes (`#b #o #x`) since the base is obvious. So we can freely allow them.
+
+Many languages don't have binary literals but they are very useful -- arguably more useful than octal nowadays, and tons of languages have octal. I would rather leave out octal than binary. But we can have both.
+
 ### Fraction / floating point number
 
 ### Symbol
