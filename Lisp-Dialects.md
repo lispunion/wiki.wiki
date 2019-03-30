@@ -30,3 +30,13 @@ RFCs: not established?
 Libraries: https://clojars.org/
 
 Docs: https://clojuredocs.org/
+
+## Emacs Lisp
+
+Standards: the popular implementation
+
+RFCs: not established?
+
+Libraries: http://melpa.org/
+
+Docs: built into Emacs
