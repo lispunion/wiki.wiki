@@ -2,6 +2,8 @@ The goal of this page is to define a portable S-expression-based syntax by takin
 
 While designing, we should compare and contrast with [EDN (Extensible Data Notation) from Clojure](https://github.com/edn-format/edn) continually.
 
+See also https://en.wikipedia.org/wiki/Canonical_S-expressions
+
 ## Name
 
 Portable S-expressions is good but a bit of a mouthful.
